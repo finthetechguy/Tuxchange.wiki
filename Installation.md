@@ -3,7 +3,7 @@
 This covers full installation, you can get more details about each stage in their respective wiki
 pages.
 
-## 1. A radio that can transmit in monitor mode
+## 1. A wireless chipset that can transmit in monitor mode
 
 ```sh
 lspci -k | grep -A3 -i network      # what card is this?
@@ -84,12 +84,13 @@ yourself if you want to upload new ones.
 
 ## 5. First StreetPass
 
-Wake a 3DS, make sure StreetPass is on for at least one title, and walk it past the computer.
+Power-on a 3DS, make sure StreetPass is on for at least one title, and walk it past the computer.
 Watch the log and 3DS notification LED to blink green.  More than one attempt is normal, so give it a 
 few minutes before deciding something is broken.
 
-The wiki page [First StreetPass](First-StreetPass) explains what each line means and what to do when
-nothing happens.
+For faster results, forget your Wi-Fi network from System Settings and put the 3DS in sleep mode.
+
+See [First StreetPass](First-StreetPass) for more details.
 
 ## Running without installing
 
@@ -116,6 +117,8 @@ The GUI and `sp_relay.py ctl` save the adapter and rotation period to
 `/var/lib/linuxpass/relay.env`, which overrides this file.
 
 ### Changing the store path
+
+The store path keeps logs, captures and CEC (StreetPass) data.
 
 The installer builds the GUI's menu entry from the `SP_STORE` value in `/etc/default/linuxpass`.
 If you point the daemon at a different store, re-run the installer afterwards:
