@@ -66,6 +66,7 @@ and the user named by `--control-user` can connect.
 | `message_remove --title T --id I --box inbox\|outbox` | Drop one message. |
 | `set_logs --logs on/off | Control logging to a file in the store |
 | `set_store --new-store <DIR> | Set the store to a root-owned and only root-read-and-write directory |
+| `export [DEST] [--store STORE] [--title TITLE]... [--raw] [--dry-run] [--no-backup] [--backup-dir DIR] [--force] | Exports CEC Inbox data into a directory to be used in an emulator, console, etc.
 
 ## `identity`
 
