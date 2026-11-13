@@ -34,7 +34,7 @@ On your console:
 2. Run the 'DumpKeys' script, which exports `sdcard/gm9/aes_keys.txt'.
     - Press HOME -> Scripts... -> DumpKeys
     - If missing, download DumpKeys [here](https://raw.githubusercontent.com/Zapeth/citra/master/dist/dumpkeys/DumpKeys.gm9)
-    and place in `[3DS SD Card]/gm9/scripts/`
+    and place in `<3DS SD Card>/gm9/scripts/`
 3. Insert SD Card into computer and copy `aes_keys.txt` to LinuxPass config:
 
 ```sh
