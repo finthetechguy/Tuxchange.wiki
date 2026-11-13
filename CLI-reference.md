@@ -35,6 +35,7 @@ sudo python3 linuxpass/sp_relay.py run --store relay_store --iface mon0 --channe
 | `--verbose` | `1` | Log detail level. |
 | `--control-user` | whoever ran `sudo` | The one non-root user allowed to use the control socket. Empty means root only. |
 | `--settings-file` | none | Where adapter and rotation choices are saved. The service sets this to `/var/lib/linuxpass/relay.env`. |
+| `--run-logs` | on | Should a log be written to the store on every pass? |
 
 ## `ctl`: control running daemon
 
@@ -63,6 +64,8 @@ and the user named by `--control-user` can connect.
 | `set_adapter --adapter NAME` | Save the wireless adapter to use from the next service restart. |
 | `title_remove --title 00020800` | Drop a title from the store. |
 | `message_remove --title T --id I --box inbox\|outbox` | Drop one message. |
+| `set_logs --logs on/off | Control logging to a file in the store |
+| `set_store --new-store <DIR> | Set the store to a root-owned and only root-read-and-write directory |
 
 ## `identity`
 
