@@ -1,6 +1,6 @@
 # CLI reference
 
-All commands here are `python3 linuxpass/sp_relay.py <command>`. The wrappers in `scripts/` call the
+All commands here are `python3 tuxchange/sp_relay.py <command>`. The wrappers in `scripts/` call the
 same thing.
 
 ```
@@ -10,7 +10,7 @@ sp_relay.py {run,import,status,ctl,identity,selftest}
 ## `run`: the daemon
 
 ```sh
-sudo python3 linuxpass/sp_relay.py run --store relay_store --iface mon0 --channel 1,6,11
+sudo python3 tuxchange/sp_relay.py run --store relay_store --iface mon0 --channel 1,6,11
 ```
 
 | Flag | Default | What it does |
@@ -20,7 +20,7 @@ sudo python3 linuxpass/sp_relay.py run --store relay_store --iface mon0 --channe
 | `--channel` | `1,6,11` | Channels to watch. |
 | `--window` | `180` | Seconds to listen per pass. A console that fails an engagement stops for a minute or more, so a short window tears the pass down mid-retry. |
 | `--idle` | `2` | Pause between passes. |
-| `--cooldown` | `43200` | Seconds before the same console is engaged again, keyed on the peer's address. This is LinuxPass's own limit, separate from the console's filter. See [The MAC filter](The-MAC-filter). |
+| `--cooldown` | `43200` | Seconds before the same console is engaged again, keyed on the peer's address. This is Tuxchange's own limit, separate from the console's filter. See [The MAC filter](The-MAC-filter). |
 | `--mac` | | Override the fixed identity. |
 | `--rotate-every` | `0` | Present a new address every N seconds (minimum 60, 0 = never). Changes only at a pass boundary; persisted across restarts. |
 | `--rotate-identity` | off | A new address for every pass. No real console does this. |
@@ -34,16 +34,16 @@ sudo python3 linuxpass/sp_relay.py run --store relay_store --iface mon0 --channe
 | `--pcap` | off | Capture each pass to a file. |
 | `--verbose` | `1` | Log detail level. |
 | `--control-user` | whoever ran `sudo` | The one non-root user allowed to use the control socket. Empty means root only. |
-| `--settings-file` | none | Where adapter and rotation choices are saved. The service sets this to `/var/lib/linuxpass/relay.env`. |
+| `--settings-file` | none | Where adapter and rotation choices are saved. The service sets this to `/var/lib/tuxchange/relay.env`. |
 | `--run-logs` | on | Should a log be written to the store on every pass? |
 
 ## `ctl`: control running daemon
 
 ```sh
-python3 linuxpass/sp_relay.py ctl status --store /var/lib/linuxpass
+python3 tuxchange/sp_relay.py ctl status --store /var/lib/tuxchange
 ```
 
-Use `--store /var/lib/linuxpass` for the service, or your own path for a foreground run. Only root
+Use `--store /var/lib/tuxchange` for the service, or your own path for a foreground run. Only root
 and the user named by `--control-user` can connect.
 
 | Command | What it does |
@@ -71,7 +71,7 @@ and the user named by `--control-user` can connect.
 ## `identity`
 
 ```sh
-python3 linuxpass/sp_relay.py identity --store relay_store
+python3 tuxchange/sp_relay.py identity --store relay_store
 ```
 
 Prints the address this store transmits from. It is derived from the store path, so it is
@@ -80,8 +80,8 @@ stable across restarts and differs between stores.
 ## `import`
 
 ```sh
-python3 linuxpass/sp_relay.py import /path/to/dump --store relay_store [--replace]
-sudo python3 linuxpass/sp_relay.py import --from-log relay_store/runs/relay_1700000000.log --store relay_store
+python3 tuxchange/sp_relay.py import /path/to/dump --store relay_store [--replace]
+sudo python3 tuxchange/sp_relay.py import --from-log relay_store/runs/relay_1700000000.log --store relay_store
 ```
 
 Takes a save image, a mounted dump, or an emulator NAND directory. `--from-log` recovers
@@ -95,7 +95,7 @@ Prints the store, or the running daemon's state if there is one.
 ## `selftest`
 
 ```sh
-python3 linuxpass/sp_relay.py selftest
+python3 tuxchange/sp_relay.py selftest
 ```
 
 See [Running the self-tests](Running-the-self-tests).
@@ -104,10 +104,10 @@ See [Running the self-tests](Running-the-self-tests).
 
 | Script | What it does |
 |---|---|
-| `sudo ./scripts/linuxpass [iface] [channels] [args...]` | Monitor up, daemon in the foreground, machine put back on exit. Extra arguments go to `run`. |
-| `sudo ./scripts/linuxpass-link <iface> [channel]` | One handshake by hand, with a capture and a log. For debugging. It stops NetworkManager while it runs and arms a forced reboot for the run length plus eight minutes, cancelled on a clean exit. |
-| `sudo ./scripts/linuxpass-probe [iface] [channels]` | Transmit discovery probes only. The first thing to try when nothing responds. |
+| `sudo ./scripts/tuxchange [iface] [channels] [args...]` | Monitor up, daemon in the foreground, machine put back on exit. Extra arguments go to `run`. |
+| `sudo ./scripts/tuxchange-link <iface> [channel]` | One handshake by hand, with a capture and a log. For debugging. It stops NetworkManager while it runs and arms a forced reboot for the run length plus eight minutes, cancelled on a clean exit. |
+| `sudo ./scripts/tuxchange-probe [iface] [channels]` | Transmit discovery probes only. The first thing to try when nothing responds. |
 | `sudo ./scripts/sp_monitor.sh up\|down` | Build or tear down the active-monitor interface. |
 
-`scripts/linuxpass` picks the first ath9k adapter if you leave the interface off.
-`scripts/linuxpass-link` needs an interface, and `scripts/linuxpass-probe` defaults to `wlan0`.
+`scripts/tuxchange` picks the first ath9k adapter if you leave the interface off.
+`scripts/tuxchange-link` needs an interface, and `scripts/tuxchange-probe` defaults to `wlan0`.
