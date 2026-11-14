@@ -1,11 +1,11 @@
 # GUI guide
 
 ```sh
-python3 gui/sp_gui.py --store /var/lib/linuxpass
+python3 gui/sp_gui.py --store /var/lib/tuxchange
 ```
 
-Or launch LinuxPass from your desktop menu, if you ran the installer. Without `--store` it looks
-in `~/.local/share/linuxpass/store`, which is not where the service keeps its store.
+Or launch Tuxchange from your desktop menu, if you ran the installer. Without `--store` it looks
+in `~/.local/share/tuxchange/store`, which is not where the service keeps its store.
 
 The GUI is a client of the daemon. It uses the same unix control socket as `sp_relay.py ctl` and
 knows nothing about CEC, 802.11 or the store layout, so anything the socket cannot provide is
@@ -14,7 +14,7 @@ showing old values.
 
 ## Service control
 
-Start, stop and restart `linuxpass.service`, and see whether it is running.
+Start, stop and restart `tuxchange.service`, and see whether it is running.
 
 This works without a password because the installer wrote a polkit rule letting your desktop user
 start, stop and restart this one unit. If you skipped that step, you need a polkit agent running
@@ -24,7 +24,7 @@ or these buttons will fail with *interactive authentication required*.
 
 On the Home tab, choose which wireless interface the service uses. The service has to be running
 for this, because the daemon saves the choice. It takes effect at the next restart. If the service
-will not start, set `SP_IFACE` in `/etc/default/linuxpass`.
+will not start, set `SP_IFACE` in `/etc/default/tuxchange`.
 
 ## Exchanges
 
@@ -63,7 +63,7 @@ on their own, and you can clear or change them here.
 
 ## Log
 
-The daemon's recent log. Under the service this is the same text as `journalctl -u linuxpass`. The
+The daemon's recent log. Under the service this is the same text as `journalctl -u tuxchange`. The
 verdict block appears here at the end of each pass, and that block is what to quote in a bug
 report.
 
