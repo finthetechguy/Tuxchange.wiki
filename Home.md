@@ -1,4 +1,4 @@
-# LinuxPass wiki
+# Tuxchange wiki
 
 ## Getting started
 
