@@ -26,7 +26,7 @@ iw list | grep -i 'active monitor'
 If your adapter or chipset is listed as compatible in [COMPATIBILITY](https://github.com/finthetechguy/Tuxchange/blob/main/COMPATIBILITY.md)
 then proceed to getting the keys from your console.
 
-**Getting your keys](Getting-your-keys).**
+**[Getting your keys](Getting-your-keys).**
 
 ## Recovering a stuck radio
 
