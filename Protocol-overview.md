@@ -20,7 +20,7 @@ vendor IE. Inside that IE is a rotating token and the list of titles the console
 
 The token is also an input to the key derivation. It rotates per session, on the order of hours.
 
-LinuxPass answers with a probe response, then an action frame, then a directed probe. There is
+Tuxchange answers with a probe response, then an action frame, then a directed probe. There is
 no 802.11 authentication or association at any point, and the console goes straight from
 discovery to a link BSS.
 
