@@ -23,35 +23,10 @@ iw list | grep -A10 'Supported interface modes'
 iw list | grep -i 'active monitor'
 ```
 
-If you see `ath9k`, your hardware is in the best case, proceed to enabling `MONITOR_FLAG_ACTIVE`.
+If your adapter or chipset is listed as compatible in [COMPATIBILITY](https://github.com/finthetechguy/Tuxchange/blob/main/COMPATIBILITY.md)
+then proceed to getting the keys from your console.
 
-### Enable `MONITOR_FLAG_ACTIVE`
-
-**`MONITOR_FLAG_ACTIVE` must be present on the command that creates the interface:**
-
-```sh
-iw dev <interface> interface add mon0 type monitor flags active     # correct
-```
-
-Replace `<interface>` in the above command with whatever interface your Wi-Fi device is on 
-(e.g. `wlan0`).
-Get available Wi-Fi interfaces with:
-
-```sh
-iw dev | awk '$1=="Interface"{print $2}'
-```
-
-**Once done, move onto [Getting your keys](Getting-your-keys).**
-
-#### Why?
-
-`mac80211` allocates the per-interface transmit queue in `ieee80211_if_add()` only when the flag
-is present at that moment. If you create a plain monitor interface and switch it to active
-afterwards, bringing the link up dereferences a null `vif->txq` inside `ath_tx_node_init()`. The
-kernel fails with `rtnl_lock` still held, and the machine needs a sysrq reset.
-
-`scripts/sp_monitor.sh` always creates the interface with `flags active` in one command, so you
-shouldn't hit this problem through Tuxchange.
+**Getting your keys](Getting-your-keys).**
 
 ## Recovering a stuck radio
 
@@ -62,8 +37,8 @@ sudo <Tuxchange root>/scripts/sp_monitor.sh down
 sudo <Tuxchange root>/scripts/sp_monitor.sh up
 ```
 
-The service does the same on every restart (`ExecStartPre`), so restarting recovers a
-stalled radio. The daemon also has a 120-second watchdog: if the daemon's sniffing loop stops
+The service does the same on every restart (`ExecStartPre`), so restarting can recover a
+stuck radio. The daemon also has a 120-second watchdog: if the daemon's sniffing loop stops
 reporting, systemd restarts it.
 
 ## NetworkManager
@@ -75,10 +50,12 @@ a flag file at `/run/Tuxchange.nm-stopped` records that so it gets restarted.
 Without NetworkManager, `down` removes the monitor interface and brings the real adapter back up,
 if it was up before `up` ran.
 
-With no adapter named, `sp_monitor.sh` only ever picks an ath9k card. To use another driver, set
+With no adapter interface named, `sp_monitor.sh` picks the "best" option for you. To use another interface, set
 `SP_IFACE`. If there is no suitable adapter then it exits without modifying any of them.
 
 ## Channels
 
 StreetPass discovery happens on channels 1, 6 and 11, and the bulk transfer moves to a channel the
-host picks during the handshake. Tuxchange watches all three by default (`SP_CHANNELS`).
+host picks during the handshake. Tuxchange watches all three by default (`SP_CHANNELS`) if your driver
+supports switching channels while the interface is up, if not or using Mixed mode, channel 1 is used
+by default.
