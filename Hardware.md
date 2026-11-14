@@ -49,15 +49,15 @@ afterwards, bringing the link up dereferences a null `vif->txq` inside `ath_tx_n
 kernel fails with `rtnl_lock` still held, and the machine needs a sysrq reset.
 
 `scripts/sp_monitor.sh` always creates the interface with `flags active` in one command, so you
-shouldn't hit this problem through LinuxPass.
+shouldn't hit this problem through Tuxchange.
 
 ## Recovering a stuck radio
 
 Tear the interface down and build it again:
 
 ```sh
-sudo <LinuxPass root>/scripts/sp_monitor.sh down
-sudo <LinuxPass root>/scripts/sp_monitor.sh up
+sudo <Tuxchange root>/scripts/sp_monitor.sh down
+sudo <Tuxchange root>/scripts/sp_monitor.sh up
 ```
 
 The service does the same on every restart (`ExecStartPre`), so restarting recovers a
@@ -68,7 +68,7 @@ reporting, systemd restarts it.
 
 `sp_monitor.sh` takes the adapter away from NetworkManager while it runs, and gives it back on
 `down`, including when the service stops or fails. If NetworkManager had to be stopped outright,
-a flag file at `/run/linuxpass.nm-stopped` records that so it gets restarted.
+a flag file at `/run/Tuxchange.nm-stopped` records that so it gets restarted.
 
 Without NetworkManager, `down` removes the monitor interface and brings the real adapter back up,
 if it was up before `up` ran.
@@ -79,4 +79,4 @@ With no adapter named, `sp_monitor.sh` only ever picks an ath9k card. To use ano
 ## Channels
 
 StreetPass discovery happens on channels 1, 6 and 11, and the bulk transfer moves to a channel the
-host picks during the handshake. LinuxPass watches all three by default (`SP_CHANNELS`).
+host picks during the handshake. Tuxchange watches all three by default (`SP_CHANNELS`).
