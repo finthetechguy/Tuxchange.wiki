@@ -2,15 +2,15 @@
 
 ## The unit
 
-`install/install.sh install` copies the code to `/opt/linuxpass` and writes
-`/etc/systemd/system/linuxpass.service`, which runs that root-owned copy. Re-run it after updating
+`install/install.sh install` copies the code to `/opt/tuxchange` and writes
+`/etc/systemd/system/tuxchange.service`, which runs that root-owned copy. Re-run it after updating
 your checkout.
 
 ```sh
-sudo systemctl start linuxpass
-sudo systemctl stop linuxpass
-systemctl status linuxpass
-journalctl -u linuxpass -f
+sudo systemctl start tuxchange
+sudo systemctl stop tuxchange
+systemctl status tuxchange
+journalctl -u tuxchange -f
 ```
 
 ## What the unit does on every start
@@ -47,7 +47,7 @@ The daemon states these even though `none` is the default, because other values 
 rate limit, so a radio that comes back after an hour is picked up even if the unit restarted many
 times in the first minute.
 
-This applies to the service. `scripts/linuxpass-link`, a separate debugging tool, does arm a
+This applies to the service. `scripts/tuxchange-link`, a separate debugging tool, does arm a
 timed forced reboot while it runs. See the [CLI reference](CLI-reference).
 
 ## Configuration, and who wins
@@ -55,8 +55,8 @@ timed forced reboot while it runs. See the [CLI reference](CLI-reference).
 Settings come from three places, in this order:
 
 1. `Environment=` lines in the unit, which are the built-in defaults.
-2. `/etc/default/linuxpass`, where you put your settings.
-3. `/var/lib/linuxpass/relay.env`, written by the daemon when you change the adapter or the
+2. `/etc/default/tuxchange`, where you put your settings.
+3. `/var/lib/tuxchange/relay.env`, written by the daemon when you change the adapter or the
    rotation period from the GUI or `ctl`. It is listed last so that those changes win.
 
 A later `EnvironmentFile` beats an earlier one, and beats a unit `Environment=` line for the
@@ -67,7 +67,7 @@ saving it.
 |---|---|---|
 | `SP_IFACE` | *(empty)* | Real wireless interface; empty picks the first ath9k adapter. |
 | `SP_MON` | `mon0` | Monitor interface to create. |
-| `SP_STORE` | `/var/lib/linuxpass` | Where messages live. Must be a directory only root can change. |
+| `SP_STORE` | `/var/lib/tuxchange` | Where messages live. Must be a directory only root can change. |
 | `SP_CHANNELS` | `1,6,11` | Channels to watch. |
 | `SP_WINDOW` | `180` | Seconds of radio time per pass. |
 | `SP_IDLE` | `2` | Pause between passes. |
@@ -75,7 +75,7 @@ saving it.
 | `SP_EXTRA` | *(empty)* | Extra arguments passed straight to `sp_relay.py run`. |
 | `SP_CONTROL_USER` | the user who ran the installer | The one non-root user allowed to use the control socket. |
 
-After editing: `sudo systemctl restart linuxpass`.
+After editing: `sudo systemctl restart tuxchange`.
 
 ## Privilege
 
@@ -91,17 +91,17 @@ RestrictSUIDSGID=yes
 LockPersonality=yes
 ```
 
-The installer also writes `/etc/polkit-1/rules.d/50-linuxpass.rules`, granting one named
+The installer also writes `/etc/polkit-1/rules.d/50-tuxchange.rules`, granting one named
 desktop user permission to start, stop and restart this one unit and nothing else.
-LinuxPass never writes to `/etc/sudoers.d`.
+Tuxchange never writes to `/etc/sudoers.d`.
 
 ## Logs
 
-`SyslogIdentifier=linuxpass`, so:
+`SyslogIdentifier=tuxchange`, so:
 
 ```sh
-journalctl -u linuxpass -f
-journalctl -u linuxpass --since "1 hour ago"
+journalctl -u tuxchange -f
+journalctl -u tuxchange --since "1 hour ago"
 ```
 
 Per-pass run logs live under the store directory and are readable only by root. `--keep-runs`
@@ -114,5 +114,5 @@ sudo ./install/install.sh uninstall
 ```
 
 Stops and disables the unit and removes the unit file, the polkit rule, the menu entry and
-`/opt/linuxpass`. It leaves `/etc/default/linuxpass`, your keys in `/etc/linuxpass` and your
+`/opt/tuxchange`. It leaves `/etc/default/tuxchange`, your keys in `/etc/tuxchange` and your
 store alone.
