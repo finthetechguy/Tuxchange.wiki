@@ -1,4 +1,4 @@
-# The MAC filter
+# The MAC filter (console)
 
 ## The rule
 
@@ -10,28 +10,19 @@ The list lives in `data:/CEC/MacFilter___` on the console. It is a 20-byte heade
 one-byte count and up to 255 six-byte peer addresses. The header holds the console's own current
 session address and a timestamp in the console's own clock, set when that address was adopted.
 
-## Common confusions
-
-The filter doesn't seem to bea timer. Jumping a console's clock forward three days did not clear the block in
-a direct test. The list records who the console has met, and it is cleared by an explicit action.
-
-The filter is also separate from LinuxPass's own rate limit (`--cooldown`). That limit is keyed on
-the peer's address and stops LinuxPass filling a console's inbox with duplicates. The MAC filter
-is on the console, keyed on our address, and nothing LinuxPass sends can lift it.
-
 ## The two ways around it
 
 ### 1. Rotate identity (no homebrew needed)
 
-LinuxPass can present a new address on a schedule. A console that has never seen the new address
+Tuxchange can present a new address on a schedule. A console that has never seen the new address
 has nothing written down about it.
 
 ```sh
-python3 /opt/linuxpass/linuxpass/sp_relay.py ctl rotate --store /var/lib/linuxpass --seconds 3600 --now
+python3 /opt/tuxchange/tuxchange/sp_relay.py ctl rotate --store /var/lib/tuxchange --seconds 3600 --now
 ```
 
 The daemon has to be running for that command. It saves the period for later restarts. You can also
-set `SP_ROTATE=3600` in `/etc/default/linuxpass`, but a value saved by the GUI or `ctl` overrides
+set `SP_ROTATE=3600` in `/etc/default/tuxchange`, but a value saved by the GUI or `ctl` overrides
 that file. Zero, the default, never rotates.
 
 - The change happens at a pass boundary, never inside an exchange.
