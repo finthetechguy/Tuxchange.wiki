@@ -1,5 +1,8 @@
 # Tuxchange wiki
 
+> [!WARNING]  
+> This wiki is **not** finished, information may be outdated or missing, and needs refinement.
+
 ## Getting started
 
 1. [Hardware](Hardware): which Wi-Fi chipset and operating system you need. Read this first,
