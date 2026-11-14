@@ -23,7 +23,6 @@
 
 - [Troubleshooting](Troubleshooting): reading the verdict block, and failures that look like bugs
   but are not.
-- [FAQ](FAQ): frequently asked questions.
 - [Running the self-tests](Running-the-self-tests): including how to point them at your own
   captures.
 
