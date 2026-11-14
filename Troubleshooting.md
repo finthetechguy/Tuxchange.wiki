@@ -1,6 +1,6 @@
 # Troubleshooting
 
-## Start with the verdict block
+## Look at the `VERDICT` block
 
 Every pass ends with a verdict in the run log. Start every diagnosis there. 
 Its counters separate a console that refused from a console that was never there.
@@ -22,7 +22,7 @@ Then check these in order:
 1. Is the console enabled for StreetPass? At least one title must have it on.
 2. Have you already exchanged with this console? Then this is expected. See
    [The MAC filter](The-MAC-filter), rotate identity and try again.
-3. Is the radio transmitting? Run `sudo ./scripts/linuxpass-probe`. If the console never reacts to
+3. Is the radio transmitting? Run `sudo ./scripts/tuxchange-probe`. If the console never reacts to
    a direct probe, the radio is the problem.
 4. Is it an ath9k card in active monitor mode? See [Hardware](Hardware). A passive monitor
    interface cannot ACK, and the console abandons the handshake.
@@ -39,7 +39,7 @@ The verdict distinguishes two situations:
 ## The handshake starts and then stops
 
 The console engages and then goes quiet without completing. Normally this recovers by itself:
-LinuxPass sends a synthesised `0xF2` object to force a rescan, which recovered 139 of 142
+Tuxchange sends a synthesised `0xF2` object to force a rescan, which recovered 139 of 142
 stalled onsets against 0 of 35 without it. If you have turned that off with
 `--no-silent-recovery`, turn it back on.
 
@@ -52,7 +52,7 @@ so a message can be accepted at the CEC layer and still not appear in Mii Plaza.
 are a Mii that fails the plaza's own gate, or a message whose HMAC does not verify under that
 title's key.
 
-Check the store: does the message you sent verify? Does the title's key in `linuxpass.keys`
+Check the store: does the message you sent verify? Does the title's key in `tuxchange.keys`
 match the console you are exchanging with?
 
 ## Green LED, but nothing in Mii Plaza
@@ -63,8 +63,8 @@ to a console that already has it does nothing.
 ## The service will not start
 
 ```sh
-systemctl status linuxpass
-journalctl -u linuxpass -n 50
+systemctl status tuxchange
+journalctl -u tuxchange -n 50
 ```
 
 The usual cause is the wireless interface. With `SP_IFACE` empty, only an ath9k adapter is picked,
