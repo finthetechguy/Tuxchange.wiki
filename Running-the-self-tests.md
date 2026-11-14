@@ -3,10 +3,10 @@
 You can test everything without a radio, a console or any key material.
 
 ```sh
-python3 linuxpass/sp_relay.py selftest      # the daemon, the store, the control socket
-python3 linuxpass/sp_link.py --selftest     # the handshake, the crypto, the frame builders
-python3 linuxpass/sp_link.py --simulate     # a whole exchange through the state machine
-python3 linuxpass/sp_build.py --selftest    # building a message from nothing
+python3 tuxchange/sp_relay.py selftest      # the daemon, the store, the control socket
+python3 tuxchange/sp_link.py --selftest     # the handshake, the crypto, the frame builders
+python3 tuxchange/sp_link.py --simulate     # a whole exchange through the state machine
+python3 tuxchange/sp_build.py --selftest    # building a message from nothing
 python3 tools/sp_selftest.py                # the end-to-end pipeline, synthetic
 ```
 
@@ -15,14 +15,14 @@ python3 tools/sp_selftest.py                # the end-to-end pipeline, synthetic
 Some checks are regressions against real hardware: a captured console frame that must be
 reproduced byte for byte, a real message that must parse. That data is a recording of specific
 consoles, carrying their identifiers and the Mii names of everyone they met, so it is not in the
-repository. Point LinuxPass at your own.
+repository. Point Tuxchange at your own.
 
 ### Where a corpus lives
 
 The first match wins:
 
-1. `$LINUXPASS_CORPUS` (may be several paths, separated like `$PATH`)
-2. `~/.config/linuxpass/corpus/`
+1. `$TUXCHANGE_CORPUS` (may be several paths, separated like `$PATH`)
+2. `~/.config/tuxchange/corpus/`
 3. `./tests/corpus/` (git-ignored)
 
 ### `manifest.json`
@@ -79,7 +79,7 @@ token capture, key derivation, CCMP decrypt, YY parse, state machine.
 ### Check what is found
 
 ```sh
-python3 linuxpass/lp_corpus.py
+python3 tuxchange/lp_corpus.py
 ```
 
 ## What CI runs
