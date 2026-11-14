@@ -1,12 +1,12 @@
 # Getting your keys
 
-LinuxPass contains no console keys and cannot derive a StreetPass exchange without them. The protocol
+Tuxchange contains no console keys and cannot derive a StreetPass exchange without them. The protocol
 is authenticated and encrypted with values that are on the console, so you supply them from your own
 hardware.
 
-You need two files in `~/.config/linuxpass/`.
+You need two files in `~/.config/tuxchange/`.
 
-## Check what LinuxPass can see
+## Check what Tuxchange can see
 
 ```sh
 python3 tools/lp_extract_keys.py
@@ -15,10 +15,10 @@ The above command with no argument shows what's present, it is a good idea to ru
 
 Example output:
 ```
-aes_keys.txt     /home/you/.config/linuxpass/aes_keys.txt
+aes_keys.txt     /home/you/.config/tuxchange/aes_keys.txt
     keyslot 0x2E    present
     keyslot 0x31    present
-linuxpass.keys   /home/you/.config/linuxpass/linuxpass.keys
+tuxchange.keys   /home/you/.config/tuxchange/tuxchange.keys
     cecd_hmac_retail       present
     title_hmac_00020800    present
 
@@ -35,18 +35,18 @@ On your console:
     - Press HOME -> Scripts... -> DumpKeys
     - If missing, download DumpKeys [here](https://raw.githubusercontent.com/Zapeth/citra/master/dist/dumpkeys/DumpKeys.gm9)
     and place in `<3DS SD Card>/gm9/scripts/`
-3. Insert SD Card into computer and copy `aes_keys.txt` to LinuxPass config:
+3. Insert SD Card into computer and copy `aes_keys.txt` to Tuxchange config:
 
 ```sh
-mkdir -p ~/.config/linuxpass
-cp /path/to/sd/gm9/aes_keys.txt ~/.config/linuxpass/
-chmod 600 ~/.config/linuxpass/aes_keys.txt
+mkdir -p ~/.config/tuxchange
+cp /path/to/sd/gm9/aes_keys.txt ~/.config/tuxchange/
+chmod 600 ~/.config/tuxchange/aes_keys.txt
 ```
 
 <details>
 <summary>What it is used for</summary>
 <br>
-LinuxPass uses two slots from it:
+Tuxchange uses two slots from it:
 
 | Slot | What it is for |
 |---|---|
@@ -56,9 +56,9 @@ LinuxPass uses two slots from it:
 It reads `KeyX` and `KeyY` and runs the 3DS key scrambler over them.
 </details>
 
-## 2. `linuxpass.keys`: 2 constants from your dumps
+## 2. `tuxchange.keys`: 2 constants from your dumps
 
-Two values LinuxPass needs are fixed strings compiled into binaries on the console, so they come
+Two values Tuxchange needs are fixed strings compiled into binaries on the console, so they come
 out of dumps you take yourself. They come from the StreetPass daemon the 3DS OS uses called `cecd`.
 
 <details>
@@ -109,7 +109,7 @@ retail string yourself and pass `--cecd-offset`.
 ### A title's message HMAC key
 
 Every StreetPass-enabled title signs its messages with its own 32-byte HMAC key, kept in that title's
-`MBoxInfo____` file in the console's CEC store. LinuxPass needs Mii Plaza's (`00020800`) to build
+`MBoxInfo____` file in the console's CEC store. Tuxchange needs Mii Plaza's (`00020800`) to build
 a message a console will accept.
 
 <details>
@@ -141,7 +141,7 @@ Once your CEC store has been extracted, run:
 python3 tools/lp_extract_keys.py --cec-store /path/to/CEC-partition.bin
 ```
 
-It reads every title's key, so LinuxPass can exchange for any title you have.
+It reads every title's key, so Tuxchange can exchange for any title you have.
 You can give optionally more sources in separate runs, because the file is merged on each time.
 
 **Once done, move onto [Installation](Installation).**
@@ -150,15 +150,15 @@ You can give optionally more sources in separate runs, because the file is merge
 
 In order of priority:
 
-1. `$LINUXPASS_KEYS` (for `aes_keys.txt`) or `$LINUXPASS_KEYFILE` (for `linuxpass.keys`)
-2. `$LINUXPASS_KEYDIR/`
-3. `$XDG_CONFIG_HOME/linuxpass/`, which is `~/.config/linuxpass/` by default
-4. `/etc/linuxpass/`, which is where the service finds them
+1. `$TUXCHANGE_KEYS` (for `aes_keys.txt`) or `$TUXCHANGE_KEYFILE` (for `tuxchange.keys`)
+2. `$TUXCHANGE_KEYDIR/`
+3. `$XDG_CONFIG_HOME/tuxchange/`, which is `~/.config/tuxchange/` by default
+4. `/etc/tuxchange/`, which is where the service finds them
 5. the current directory
 
-`sudo ./install/install.sh install` copies your files to `/etc/linuxpass/`, (only if they are
+`sudo ./install/install.sh install` copies your files to `/etc/tuxchange/`, (only if they are
 not already there. If you dump new ones after installing, you can copy them across yourself)
 
 ## Keep them private
 
-`linuxpass.keys` is written with mode `0600` with the file in '.gitignore'.
+`tuxchange.keys` is written with mode `0600` with the file in '.gitignore'.
