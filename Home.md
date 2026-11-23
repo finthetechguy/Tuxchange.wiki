@@ -1,7 +1,7 @@
 # Tuxchange wiki
 
 > [!WARNING]  
-> This wiki is **not** finished, information may be outdated or missing, and needs refinement.
+> This wiki is **not** finished, information may be outdated or missing.
 
 ## Getting started
 
