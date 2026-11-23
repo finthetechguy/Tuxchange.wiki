@@ -1,5 +1,10 @@
 # Tuxchange wiki
 
+> [!IMPORTANT]  
+> It is recommended to use [ctrpass](https://github.com/finthetechguy/ctrpass) instead.
+> It is my new Rust-based library + Linux CLI + GUI, which doesn't rely on `systemd` and Python.
+> ctrpass is also more user-friendly and provides a library for the potential of porting to other hardware.
+
 > [!WARNING]  
 > This wiki is **not** finished, information may be outdated or missing.
 
